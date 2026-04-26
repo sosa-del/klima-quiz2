@@ -1,0 +1,18 @@
+<!doctype html><html><meta charset=utf8><body>
+<input id=n><button onclick=s()>Start</button>
+<div id=q></div><script>
+f=[
+{q:"wärmste Jahre?",o:["5","10","3","20"],a:"5"},
+{q:"heißester Monat?",o:["Jul21","Aug20","Jun22","Jul19"],a:"Jul21"},
+{q:"Meeresspiegel?",o:["10","20","30","40"],a:"20"},
+{q:"Lebensmittelpreise?",o:["10","20","30","40"],a:"20"},
+{q:"CO2 Anstieg?",o:["70","90","110","50"],a:"90"}
+];
+i=scr=0;nm="";
+s=()=>{nm=n.value||"Spiel";g()}
+g=()=>q.innerHTML=f[i].q+"<br>"+f[i].o.map(x=>`<button onclick=nx('${x}')>${x}</button>`).join("")
+nx=x=>{
+if(x==f[i].a)scr++;i++;
+i<f.length?g():q.innerHTML=nm+" "+scr+"/5"
+}
+</script></body></html>
